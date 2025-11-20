@@ -1,0 +1,50 @@
+{
+  "name": "bayangol-files",
+  "version": "1.0.4",
+  "description": "Э.Тэлмэн бүтээл",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+  "appId": "org.bayangol.files",
+  "productName": "Bayangol Files",
+  "files": [
+    "build/**/*",
+    "intro/**/*",
+    "main.js",
+    "preload.js",
+    "package.json"
+  ],
+  "win": {
+    "target": ["nsis"],
+    "icon": "installer/icon.ico"
+  },
+  "publish": [
+  {
+    "provider": "github",
+    "owner": "bayangolfiles-svg",
+    "repo": "bayangolfiles"
+  }
+  ],
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "warningsAsErrors": false,
+    "include": "installer/installer.nsh",
+    "installerLanguages": ["en_US"],
+    "installerIcon": "installer/icon.ico",
+    "uninstallerIcon": "installer/icon.ico",
+    "installerHeader": "installer/header.bmp",
+    "installerSidebar": "installer/sidebar.bmp"
+  }
+}
+  
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12",
+    "electron-updater": "^6.2.1"
+  }
+}
